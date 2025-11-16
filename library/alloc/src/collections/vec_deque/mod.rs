@@ -2058,6 +2058,23 @@ impl<T, A: Allocator> VecDeque<T, A> {
         if predicate(first) { self.pop_front() } else { None }
     }
 
+    /// Remove elements from the front of the deque while the predicate returns
+    /// `true`. The predicate will not be called if the deque is empty.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// let mut deque: VecDeque<i32> = vec![1, 2, 3, 4].into();
+    /// let pred = |x: &mut i32| *x < 2;`
+    ///
+    /// deque.pop_front_while(pred);
+    /// assert_eq!(deque, [2, 3, 4]);
+    /// ```
+    #[unstable(feature = "vec_deque_pop_while", issue = "none")]
+    pub fn pop_front_while(&mut self, mut predicate: impl FnMut(&mut T) -> bool) {
+        while self.pop_front_if(&mut predicate).is_some() {}
+    }
+
     /// Removes and returns the last element from the deque if the predicate
     /// returns `true`, or [`None`] if the predicate returns false or the deque
     /// is empty (the predicate will not be called in that case).
@@ -2078,6 +2095,23 @@ impl<T, A: Allocator> VecDeque<T, A> {
     pub fn pop_back_if(&mut self, predicate: impl FnOnce(&mut T) -> bool) -> Option<T> {
         let last = self.back_mut()?;
         if predicate(last) { self.pop_back() } else { None }
+    }
+
+    /// Remove elements from the back of the deque while the predicate returns
+    /// `true`. The predicate will not be called if the deque is empty.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// let mut deque: VecDeque<i32> = vec![1, 2, 3, 4].into();
+    /// let pred = |x: &mut i32| *x > 2;`
+    ///
+    /// deque.pop_front_while(pred);
+    /// assert_eq!(deque, [1, 2]);
+    /// ```
+    #[unstable(feature = "vec_deque_pop_while", issue = "none")]
+    pub fn pop_back_while(&mut self, mut predicate: impl FnMut(&mut T) -> bool) {
+        while self.pop_back_if(&mut predicate).is_some() {}
     }
 
     /// Prepends an element to the deque.

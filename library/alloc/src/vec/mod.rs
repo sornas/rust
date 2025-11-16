@@ -2680,6 +2680,23 @@ impl<T, A: Allocator> Vec<T, A> {
         if predicate(last) { self.pop() } else { None }
     }
 
+    /// Remove elements from the end of the vector while the predicate returns
+    /// `true`. The predicate will not be called if the vector is empty.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// let mut vec = vec![1, 2, 3, 4];
+    /// let pred = |x: &mut i32| *x > 2;`
+    ///
+    /// vec.pop_while(pred);
+    /// assert_eq!(vec, [1, 2]);
+    /// ```
+    #[unstable(feature = "vec_pop_while", issue = "none")]
+    pub fn pop_while(&mut self, mut predicate: impl FnMut(&mut T) -> bool) {
+        while self.pop_if(&mut predicate).is_some() {}
+    }
+
     /// Returns a mutable reference to the last item in the vector, or
     /// `None` if it is empty.
     ///
